@@ -1,13 +1,13 @@
 {
   "name": "redeem",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-    "description": "REDEEM — Agentic Legal Intelligence: Truth, Freedom, Restitution. Product demonstration.",
+  "description": "REDEEM \u2014 Agentic Legal Intelligence: Truth, Freedom, Restitution. Product demonstration.",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node tests/engine.test.mjs && node tests/ui.test.mjs",
-    "check": "node --check dist/app.js && node --check dist/engine.js && node --check dist/strategy.js"
+    "test": "node tests/engine.test.mjs && node tests/compensation.test.mjs && node tests/ui.test.mjs",
+    "check": "node --check dist/app.js && node --check dist/engine.js && node --check dist/strategy.js && node --check dist/compensation.js && node --check dist/compensation-view.js && node --check dist/compensation-rules.js"
   },
   "dependencies": {
     "mammoth": "1.11.0",

@@ -33,6 +33,7 @@ Open `http://localhost:3000` on the same computer. Any static host can serve `di
 5. Upload a text-based PDF, DOCX, or TXT file. Inspect the extracted text and its references.
 6. Add legal-authority research notes to a finding. Save preparation notes in **Relief preparation** and **Recovery planning**.
 7. Export the review packet as TXT or JSON. Reset the session in Workspace settings.
+8. Open **Compensation estimator** to choose the conviction jurisdiction, custody dates, and any excluded periods. Review a conditional base calculation, export its daily CSV, or save the source-linked scenario in the review packet.
 
 ## Implemented
 
@@ -41,6 +42,8 @@ Open `http://localhost:3000` on the same computer. Any static host can serve `di
 - Truth / Freedom / Restitution stage navigation, relief preparation notes, and a recovery record.
 - Counsel-entered authority citations and applicability notes; no authority is automatically validated.
 - Reference-source directory, with all integrations explicitly marked as unconnected.
+- Conditional compensation estimator with federal/state selection, jurisdiction-specific source profiles, date validation, exclusions, modeled caps, daily CSV export, and saved scenarios. Formula coverage and limitations are documented in [the estimator guide](docs/compensation-estimator.md).
+- Centered mobile text across the introduction, workspace, forms, findings, and calculator; desktop alignment is preserved.
 - Browser-only family profile and supporter demonstrations. No real accounts or invitations.
 - Local PDF text extraction using PDF.js; DOCX text extraction using Mammoth; TXT reading.
 - PDF page references and honest numbered text-section references for DOCX/TXT.
@@ -71,6 +74,9 @@ There is no backend document upload, AI transmission, analytics, authentication,
 - `dist/styles.css`: responsive UI and print styles.
 - `dist/redeem.css`: REDEEM visual identity and public introduction.
 - `dist/strategy.js`: introduction, relief preparation, recovery planning, and source directory.
+- `dist/compensation-rules.js`: versioned jurisdiction profiles with source links, rate types, caps, and explicit coverage limits.
+- `dist/compensation.js`: UTC day counting, exclusion handling, conditional base calculations, and exports.
+- `dist/compensation-view.js` and `dist/compensation.css`: estimator interface and requested mobile alignment.
 - `scripts/build.mjs`: vendors PDF.js and Mammoth from locked npm dependencies.
 - `tests/engine.test.mjs`: source attribution, exclusion of unreadable/sample records, input validation, escaping, and export labeling.
 - `tests/ui.test.mjs`: DOM integration checks of the workspace, TXT upload, notes, sources, screening, exports, and data clearing. These are not visual or real-browser tests.
