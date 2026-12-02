@@ -2,6 +2,8 @@
 
 **Agentic Legal Intelligence · Truth. Freedom. Restitution.**
 
+**[Open the public REDEEM demo](https://frankbjj23.github.io/Redeem/)**
+
 ![REDEEM founding identity](dist/assets/redeem-identity.jpg)
 
 A working product demonstration of a family-assisted legal case review workspace. Families can organize a record, inspect evidence-linked questions, prepare for counsel-led relief review, document recovery questions, and export a preparation packet.
@@ -75,6 +77,10 @@ There is no backend document upload, AI transmission, analytics, authentication,
 - `docs/production-plan.md`: proposed implementation for a real service.
 
 The GitHub Pages branch contains only the static app distribution. The repository does not contain private deployment credentials or the confidential strategy deck.
+
+## Publishing
+
+GitHub Pages serves the root of `gh-pages`. The verification workflow checks `main` with a clean install, syntax checks, tests, and a build. After a validated change, publish the contents of `dist/` to `gh-pages` and preserve `.nojekyll`; GitHub handles the branch deployment. The two branches are intentionally separate: source on `main`, public distribution on `gh-pages`.
 
 ## Credits
 
