@@ -1,0 +1,81 @@
+# REDEEM
+
+**Agentic Legal Intelligence · Truth. Freedom. Restitution.**
+
+![REDEEM founding identity](dist/assets/redeem-identity.jpg)
+
+A working product demonstration of a family-assisted legal case review workspace. Families can organize a record, inspect evidence-linked questions, prepare for counsel-led relief review, document recovery questions, and export a preparation packet.
+
+The supplied strategy presentation is not included in the repository or hosted assets. The public demonstration contains fictional records and the supplied REDEEM brand artwork.
+
+## Run
+
+Requires Node.js 22+ and npm.
+
+```sh
+npm ci --omit=optional
+npm run build
+npm run check
+npm test
+python3 -m http.server 3000 --bind 0.0.0.0 --directory dist
+```
+
+Open `http://localhost:3000` on the same computer. Any static host can serve `dist/`. The public preview is published from the `gh-pages` branch through GitHub Pages. All asset references are relative so the app works under a repository URL.
+
+## Try the complete flow
+
+1. Open the REDEEM introduction and choose **Explore the sample case**. Explore Marcus Bennett’s **fictional** case, open a finding, and read the cited source pages.
+2. Save a reviewer note or change a finding’s status, then open the review packet.
+3. Choose **Create a demo workspace** from the case selector or family-support page.
+4. Download the fictional practice TXT file from Documents, then upload it. It triggers disclosure and witness-evidence text cues.
+5. Upload a text-based PDF, DOCX, or TXT file. Inspect the extracted text and its references.
+6. Add legal-authority research notes to a finding. Save preparation notes in **Relief preparation** and **Recovery planning**.
+7. Export the review packet as TXT or JSON. Reset the session in Workspace settings.
+
+## Implemented
+
+- Responsive dashboard, document search, case chronology, and records checklist.
+- Public REDEEM introduction using the supplied logo and a parchment, charcoal, and antique-gold identity.
+- Truth / Freedom / Restitution stage navigation, relief preparation notes, and a recovery record.
+- Counsel-entered authority citations and applicability notes; no authority is automatically validated.
+- Reference-source directory, with all integrations explicitly marked as unconnected.
+- Browser-only family profile and supporter demonstrations. No real accounts or invitations.
+- Local PDF text extraction using PDF.js; DOCX text extraction using Mammoth; TXT reading.
+- PDF page references and honest numbered text-section references for DOCX/TXT.
+- Transparent phrase-based screening for selected disclosure, procedure, representation, and witness-evidence cues.
+- Evidence quotes, questions for counsel, missing records, reviewer status, and notes.
+- Text and structured JSON review packets.
+- Session persistence and explicit data clearing.
+- File type/size limits, duplicate detection, extraction failure handling, and OCR-needed handling.
+- Source text escaped before rendering. No HTML from DOCX is rendered.
+
+## What the sample does not do
+
+This prototype is an organizational aid, not legal advice. It cannot pinpoint all errors, establish prosecutorial misconduct, evaluate a conviction, identify legal remedies, or calculate filing deadlines. No AI provider is connected. Curated sample findings are fictional; uploaded-file flags are limited phrase matches. A flag is not proof, and no flag is not clearance. A reviewer’s “verified” status is not a court finding.
+
+PDF scans need OCR elsewhere before upload. Word and text files have sections, not original page numbers. Text extraction can omit formatting, tables, handwriting, images, and other context. Uploaded files are limited to 20 MB each, 10 per batch, and 30 per workspace. PDFs are limited to 500 pages, individual extracted text to 3 million characters, and uploaded session text to 1.7 million characters to reduce browser storage pressure.
+
+## Privacy model
+
+Use only fictional or redacted documents in this demo. Source file bytes are read in the browser and discarded after text extraction. Extracted text, case details, notes, and demo profiles are stored in this tab’s `sessionStorage`; browser session restoration may retain them. Workspace settings explicitly clear prior case data. Exports can contain case details and source excerpts.
+
+There is no backend document upload, AI transmission, analytics, authentication, invitation service, encrypted case vault, audit log, or role-based access enforcement. Demo roles do not grant access to anyone. Hosting access protection is separate from the future app’s account system.
+
+## Source map
+
+- `dist/app.js`: interface, profile flow, file reading, notes, exports, session state.
+- `dist/engine.js`: phrase rules, file validation, escaping, report formatting.
+- `dist/sample.js`: fictional records, exact citations, curated sample findings.
+- `dist/styles.css`: responsive UI and print styles.
+- `dist/redeem.css`: REDEEM visual identity and public introduction.
+- `dist/strategy.js`: introduction, relief preparation, recovery planning, and source directory.
+- `scripts/build.mjs`: vendors PDF.js and Mammoth from locked npm dependencies.
+- `tests/engine.test.mjs`: source attribution, exclusion of unreadable/sample records, input validation, escaping, and export labeling.
+- `tests/ui.test.mjs`: DOM integration checks of the workspace, TXT upload, notes, sources, screening, exports, and data clearing. These are not visual or real-browser tests.
+- `docs/production-plan.md`: proposed implementation for a real service.
+
+The GitHub Pages branch contains only the static app distribution. The repository does not contain private deployment credentials or the confidential strategy deck.
+
+## Credits
+
+REDEEM name and artwork supplied by the project owner. PDF.js (Apache-2.0) and Mammoth (BSD-2-Clause) are vendored by the build script. Their notices are included in `dist/vendor/`. The interface uses DM Sans and Source Serif 4, with font licenses included. No real case records or people are used in the example.

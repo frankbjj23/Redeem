@@ -1,0 +1,19 @@
+{
+  "name": "redeem",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+    "description": "REDEEM — Agentic Legal Intelligence: Truth, Freedom, Restitution. Product demonstration.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/engine.test.mjs && node tests/ui.test.mjs",
+    "check": "node --check dist/app.js && node --check dist/engine.js && node --check dist/strategy.js"
+  },
+  "dependencies": {
+    "mammoth": "1.11.0",
+    "pdfjs-dist": "5.4.394"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}
