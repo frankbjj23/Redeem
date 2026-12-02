@@ -7,4 +7,4 @@ for (const [from, to] of [
   ['node_modules/pdfjs-dist/LICENSE', 'dist/vendor/PDFJS-LICENSE'],
   ['node_modules/mammoth/LICENSE', 'dist/vendor/MAMMOTH-LICENSE'],
 ]) await copyFile(from, to);
-console.log('CaseBridge static app prepared in dist/');
+console.log('REDEEM static app prepared in dist/');
