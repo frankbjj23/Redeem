@@ -26,20 +26,21 @@ Open `http://localhost:3000` on the same computer. Any static host can serve `di
 
 ## Try the complete flow
 
-1. Open the REDEEM introduction and choose **Explore the sample case**. Explore Marcus Bennett’s **fictional** case, open a finding, and read the cited source pages.
-2. Save a reviewer note or change a finding’s status, then open the review packet.
-3. Choose **Create a demo workspace** from the case selector or family-support page.
-4. Download the fictional practice TXT file from Documents, then upload it. It triggers disclosure and witness-evidence text cues.
+1. Open REDEEM directly to Marcus Bennett’s **fictional** case. The large tracker shows flagged-issue review completion. Open a potential issue and read its cited sources.
+2. Save a note or change an issue’s review status. Marked verified and dismissed issues increase the completion percentage. This is not a probability of relief.
+3. Choose **Start your own case** or open **Case details → Create a demo workspace**. Enter a name and conviction jurisdiction; extra case details are optional.
+4. Download the fictional practice TXT file from **Documents → Document options**, then upload it. It triggers disclosure and witness-evidence text cues.
 5. Upload a text-based PDF, DOCX, or TXT file. Inspect the extracted text and its references.
-6. Add legal-authority research notes to a finding. Save preparation notes in **Relief preparation** and **Recovery planning**.
-7. Export the review packet as TXT or JSON. Reset the session in Workspace settings.
-8. Open **Compensation estimator** to choose the conviction jurisdiction, custody dates, and any excluded periods. Review a conditional base calculation, export its daily CSV, or save the source-linked scenario in the review packet.
+6. Expand an issue’s optional legal research notes if needed. **Tools → Notes for a lawyer** holds preparation notes; recovery notes and other supporting tools are under **Tools → Case options**.
+7. Download the review packet as TXT or JSON. Reset the session in **Tools → Case options**.
+8. Open **Tools → Compensation calculator** to choose the conviction jurisdiction, custody dates, and any excluded periods. Review a conditional base calculation, export its daily CSV, or save the source-linked scenario in the review packet.
 
 ## Implemented
 
-- Responsive dashboard, document search, case chronology, and records checklist.
-- Public REDEEM introduction using the supplied logo and a parchment, charcoal, and antique-gold identity.
-- Truth / Freedom / Restitution stage navigation, relief preparation notes, and a recovery record.
+- Simple default case page with My case, Documents, and Tools navigation. The supplied logo and parchment, forest, and antique-gold identity are retained.
+- Large, accessible flagged-issue review-completion tracker with a visible formula and separate potential/verified counts. It never estimates overturn odds or case strength.
+- Short issue list and source-first review dialog. Optional research and context are collapsed. See [the design rationale and references](docs/simple-interface.md).
+- Document search, case chronology, records checklist, preparation notes, and recovery notes remain available as supporting tools.
 - Counsel-entered authority citations and applicability notes; no authority is automatically validated.
 - Reference-source directory, with all integrations explicitly marked as unconnected.
 - Conditional compensation estimator with federal/state selection, jurisdiction-specific source profiles, date validation, exclusions, modeled caps, daily CSV export, and saved scenarios. Formula coverage and limitations are documented in [the estimator guide](docs/compensation-estimator.md).
@@ -56,7 +57,7 @@ Open `http://localhost:3000` on the same computer. Any static host can serve `di
 
 ## What the sample does not do
 
-This prototype is an organizational aid, not legal advice. It cannot pinpoint all errors, establish prosecutorial misconduct, evaluate a conviction, identify legal remedies, or calculate filing deadlines. No AI provider is connected. Curated sample findings are fictional; uploaded-file flags are limited phrase matches. A flag is not proof, and no flag is not clearance. A reviewer’s “verified” status is not a court finding.
+This prototype is an organizational aid, not legal advice. It cannot pinpoint all errors, establish prosecutorial misconduct, predict whether a conviction will be overturned, evaluate a conviction, identify legal remedies, or calculate filing deadlines. No AI provider is connected. Curated sample findings are fictional; uploaded-file flags are limited phrase matches. A flag is not proof, and no flag is not clearance. A reviewer’s “verified” status is not a court finding.
 
 PDF scans need OCR elsewhere before upload. Word and text files have sections, not original page numbers. Text extraction can omit formatting, tables, handwriting, images, and other context. Uploaded files are limited to 20 MB each, 10 per batch, and 30 per workspace. PDFs are limited to 500 pages, individual extracted text to 3 million characters, and uploaded session text to 1.7 million characters to reduce browser storage pressure.
 
@@ -72,8 +73,11 @@ There is no backend document upload, AI transmission, analytics, authentication,
 - `dist/engine.js`: phrase rules, file validation, escaping, report formatting.
 - `dist/sample.js`: fictional records, exact citations, curated sample findings.
 - `dist/styles.css`: responsive UI and print styles.
-- `dist/redeem.css`: REDEEM visual identity and public introduction.
-- `dist/strategy.js`: introduction, relief preparation, recovery planning, and source directory.
+- `dist/redeem.css`: REDEEM visual identity.
+- `dist/simple-view.js` and `dist/simple.css`: simple case home, navigation, and responsive layout.
+- `dist/review-progress.js`: flagged-issue queue completion, with no legal prediction.
+- `tests/progress.test.mjs`: progress boundaries, statuses, new issues, and empty queues.
+- `dist/strategy.js`: relief preparation, recovery planning, and source directory.
 - `dist/compensation-rules.js`: versioned jurisdiction profiles with source links, rate types, caps, and explicit coverage limits.
 - `dist/compensation.js`: UTC day counting, exclusion handling, conditional base calculations, and exports.
 - `dist/compensation-view.js` and `dist/compensation.css`: estimator interface and requested mobile alignment.
