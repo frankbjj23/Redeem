@@ -20,17 +20,15 @@ export function simpleShell({page, content, icon}) {
       </nav>
     </div></header>
     <main class="simple-main ${current ? 'case-home' : 'secondary-page'}" id="main" tabindex="-1">
-      ${!current ? '<button class="back-to-case" data-action="navigate" data-page="overview">← Back to my case</button>' : ''}${content}
+      ${!current ? '<button class="back-to-case" data-action="navigate" data-page="overview">Back to my case</button>' : ''}${content}
     </main>
     <footer class="simple-footer"><p>Truth discovered. Freedom restored. Justice reclaimed.</p><p>Demo only · Records stay in this tab. Use fictional or redacted files.</p><button data-action="help">About this demo</button></footer>
   </div>`;
 }
 
-function issueRow(f, i, icon) {
-  const done = ['Verified by reviewer', 'Dismissed'].includes(f.status);
+function issueRow(f, icon) {
   const label = f.status === 'Verified by reviewer' ? 'Marked verified' : f.status === 'Dismissed' ? 'Dismissed' : f.status === 'Needs more records' ? 'Needs records' : 'Review issue';
-  return `<button class="finding simple-issue ${done ? 'issue-reviewed' : ''}" data-action="finding" data-id="${esc(f.id)}">
-    <span class="issue-number" aria-hidden="true">${done ? icon('check') : String(i + 1).padStart(2, '0')}</span>
+  return `<button class="finding simple-issue " data-action="finding" data-id="${esc(f.id)}">
     <span class="simple-issue-text"><span class="issue-category">${esc(f.category)}</span><span class="finding-title">${esc(f.title)}</span></span>
     <span class="issue-state">${label}</span>${icon('chevron')}
   </button>`;
@@ -53,9 +51,9 @@ export function simpleOverview({state, icon, btn}) {
       </div>
       <div class="progress-context"><p id="progress-meaning"><strong>Review completion, not the odds of overturning a conviction.</strong> REDEEM cannot predict a legal outcome.</p><details class="progress-explainer"><summary>How the percentage works ${icon('down')}</summary><p>Issues marked “Verified by reviewer” or “Dismissed” count as reviewed. “Needs more records” stays open. Reviewed issues ÷ all flagged issues × 100. New issues can lower the percentage. At 100%, only the flagged issue list is reviewed; the complete case still needs a lawyer. A flag is a question, not proof of an error.</p></details></div>
     </section>
-    <div class="simple-next"><span class="next-dot" aria-hidden="true"></span><p><strong>Your next step:</strong> ${next}</p></div>
+    <div class="simple-next"><p><strong>Your next step:</strong> ${next}</p></div>
     <section class="simple-issues-section" aria-labelledby="issues-title"><div class="simple-section-heading"><div><h2 id="issues-title">Potential issues <span>${p.total}</span></h2><p>Open an issue to see the source and save a review.</p></div></div>
-      <div class="simple-issue-list">${p.total ? state.flags.slice(0, 5).map((f, i) => issueRow(f, i, icon)).join('') : `<div class="simple-empty">${icon('file')}<h3>${hasDocs ? 'No phrases flagged yet.' : 'Your review starts here.'}</h3><p>${hasDocs ? 'This demo checks a limited set of text phrases. No flags does not mean the case is free of errors.' : 'Add a readable PDF, Word document, or text file. Potential issues will appear here.'}</p></div>`}</div>
+      <div class="simple-issue-list">${p.total ? state.flags.slice(0, 5).map(f => issueRow(f, icon)).join('') : `<div class="simple-empty">${icon('file')}<h3>${hasDocs ? 'No phrases flagged yet.' : 'Your review starts here.'}</h3><p>${hasDocs ? 'This demo checks a limited set of text phrases. No flags does not mean the case is free of errors.' : 'Add a readable PDF, Word document, or text file. Potential issues will appear here.'}</p></div>`}</div>
       ${p.total > 5 ? btn(`See all ${p.total} issues`, 'navigate', '', 'data-page="findings"') : ''}
       ${p.total ? `<p class="simple-screening-note">${state.caseInfo.sample ? 'These are curated, fictional examples.' : 'These are unverified phrase matches from readable text, not AI findings.'} A lawyer must assess their legal significance.</p>` : ''}
     </section>
