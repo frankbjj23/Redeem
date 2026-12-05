@@ -4,7 +4,7 @@ const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control
 export async function privateSiteFetch(request,env,fetcher=fetch){
   const url=new URL(request.url);
   if(url.pathname==='/api/ai-status'||url.pathname==='/api/ai-review'){
-    const service=env.REDEEM_BACKEND_TOKEN&&request.headers.get('authorization')==='Bearer '+env.REDEEM_BACKEND_TOKEN;
+    const service=env.REDEEM_BACKEND_TOKEN&&(request.headers.get('x-redeem-service-authorization')||request.headers.get('authorization'))==='Bearer '+env.REDEEM_BACKEND_TOKEN;
     if(!request.headers.get('oai-authenticated-user-id')&&!service)return json({error:'Sign in to your private REDEEM workspace to use AI review.'},401);
     if(request.headers.get('origin')&&request.headers.get('origin')!==url.origin)return json({error:'Use AI review from this workspace.'},403);
     const method=url.pathname.endsWith('status')?'GET':'POST';
@@ -35,4 +35,5 @@ export async function privateSiteFetch(request,env,fetcher=fetch){
     return new Response(response.body,{status:response.status,headers:{'Content-Type':response.headers.get('content-type')||'application/octet-stream','Cache-Control':'private, max-age=120','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
   }catch{return json({error:'The REDEEM interface could not load. Try again shortly.'},503);}
 }
-export default {fetch:privateSiteFetch};
+// Cloudflare supplies an ExecutionContext as the third argument; it is not a fetch function.
+export default {fetch(request,env){return privateSiteFetch(request,env);}};

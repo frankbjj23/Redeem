@@ -4,7 +4,7 @@ import {AI_LIMITS,validateReviewRequest,validateModelOutput,groundAnalysis,locat
 import {runAIReview,REVIEW_SYSTEM} from '../server/ai-review.js';
 import {retrieveLegalSources} from '../server/legal-retrieval.js';
 import handler,{authorized,publicAIError} from '../api/review.js';
-import {privateSiteFetch} from '../worker/private-site.js';
+import privateWorker,{privateSiteFetch} from '../worker/private-site.js';
 import {readAIResponse,toAIFlags} from '../dist/ai-review.js';
 import {EventEmitter} from 'node:events';
 
@@ -64,12 +64,19 @@ test('private Site gates AI, rejects cross-origin requests, and never forwards i
   const env={AI_BACKEND_URL:'https://unit-backend.vercel.app',REDEEM_BACKEND_TOKEN:'unit-only-token'};
   const denied=await privateSiteFetch(new Request('https://unit.chatgpt.site/api/ai-status'),env,()=>{throw new Error('must not call');});assert.equal(denied.status,401);
   const pending=await privateSiteFetch(new Request('https://unit.chatgpt.site/api/ai-status',{headers:{'oai-authenticated-user-id':'test-user'}}),{...env,AI_CONNECTION_PENDING:'true'},()=>{throw new Error('must not call protected backend');});assert.equal((await pending.json()).available,false);
+  const servicePending=await privateSiteFetch(new Request('https://unit.chatgpt.site/api/ai-status',{headers:{'x-redeem-service-authorization':'Bearer unit-only-token'}}),{...env,AI_CONNECTION_PENDING:'true'},()=>{throw new Error('must not call protected backend');});assert.equal((await servicePending.json()).setupRequired,true);
   const csrf=await privateSiteFetch(new Request('https://unit.chatgpt.site/api/ai-review',{method:'POST',headers:{'oai-authenticated-user-id':'test-user',Origin:'https://elsewhere.test'}}),env);assert.equal(csrf.status,403);
   await privateSiteFetch(new Request('https://unit.chatgpt.site/app.js?private=value',{headers:{Cookie:'private-cookie',Authorization:'private-auth','oai-authenticated-user-id':'private-user'}}),env,async(url,init)=>{assert.equal(url,'https://frankbjj23.github.io/Redeem/app.js');assert.deepEqual(Object.keys(init.headers),['Accept']);return new Response('export {}',{headers:{'Content-Type':'text/javascript'}});});
   for(const file of ['pdf.mjs','pdf.worker.mjs']){
     const asset=await privateSiteFetch(new Request('https://unit.chatgpt.site/vendor/'+file),env,async(url)=>{assert.equal(url,'https://frankbjj23.github.io/Redeem/vendor/'+file);return new Response('export {}',{headers:{'Content-Type':'text/javascript'}});});assert.equal(asset.status,200);
   }
   const ok=await privateSiteFetch(new Request('https://unit.chatgpt.site/api/ai-status',{headers:{'oai-authenticated-user-id':'test-user'}}),env,async(url,init)=>{assert.equal(url,'https://unit-backend.vercel.app/api/review');assert.equal(init.headers.Authorization,'Bearer unit-only-token');return Response.json({available:true});});assert.equal((await ok.json()).available,true);
+});
+test('hosted Worker entrypoint handles Cloudflare ExecutionContext separately from its fetch dependency',async()=>{
+  const originalFetch=globalThis.fetch;
+  globalThis.fetch=async(url)=>{assert.equal(url,'https://frankbjj23.github.io/Redeem/app.js');return new Response('export {}',{headers:{'Content-Type':'text/javascript'}});};
+  try{const response=await privateWorker.fetch(new Request('https://unit.chatgpt.site/app.js'),{},{waitUntil(){}});assert.equal(response.status,200);assert.equal(await response.text(),'export {}');}
+  finally{globalThis.fetch=originalFetch;}
 });
 test('client accepts complete NDJSON only, and AI item IDs are stable across ordering',async()=>{
   const result={...groundAnalysis(output(),request(),laws),model:'openai/test-model'};

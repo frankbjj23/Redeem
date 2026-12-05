@@ -10,6 +10,8 @@ The public GitHub Pages demo remains static. Its AI action links to the existing
 
 The private Site runs `worker/private-site.js`. Sites supplies authenticated visitor identity and keeps the existing audience policy. The worker serves public application assets from the GitHub Pages distribution; it never forwards user identity, cookies, authorization, or query parameters to GitHub. The AI routes require authenticated Site identity or a server-held service credential, reject cross-origin browser requests, and proxy only to the configured Vercel backend.
 
+Service checks use Sites' existing `OAI-Sites-Authorization` credential and a separate `X-REDEEM-Service-Authorization` application credential. They do not impersonate a visitor. The Worker entrypoint keeps Cloudflare's execution context separate from the injectable fetch dependency used by offline tests.
+
 `api/review.js` is a Node function deployed on Vercel. It requires `REDEEM_BACKEND_TOKEN` before reading a review or calling a model. The private Site stores the same secret server-side. The browser never receives it. Vercel supplies OIDC authentication for AI Gateway; no provider key is embedded in source or the website.
 
 ## Model and scope
