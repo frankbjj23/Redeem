@@ -3,3 +3,8 @@ artifacts/
 .DS_Store
 *.log
 .sites-local/
+.vercel/
+.netlify/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,58 @@
+.ai-home-panel{display:flex;align-items:center;justify-content:space-between;gap:25px;background:#eeefe3;border:1px solid #d9dfce;border-radius:12px;padding:23px 25px;margin-top:25px}
+.ai-home-panel .eyebrow{font-size:12px;letter-spacing:1.2px;margin-bottom:7px}
+.ai-home-panel h2{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.3;color:#3c5336}
+.ai-home-panel p:not(.eyebrow){font-size:16px;line-height:1.8;color:#6d7e60;margin-top:9px;max-width:620px}
+.ai-home-panel>.btn{font-size:14px;min-height:45px;flex-shrink:0}
+.ai-access-card,.ai-review-form,.ai-result{padding:26px}
+.ai-access-card h2,.ai-review-form h2,.ai-result h2{font-family:var(--serif);font-size:28px;line-height:1.3;font-weight:500;margin-bottom:13px;color:#3f5438}
+.ai-access-card>p,.ai-review-form form>p,.ai-summary,.ai-result>p,.ai-privacy p,.ai-limitations p{font-size:16px;line-height:1.85;color:#6b7d5e}
+.ai-access-card>.btn{margin:22px 0;min-height:46px;font-size:16px}
+.ai-small{font-size:13px!important;line-height:1.8!important;color:#7c8971!important}
+.ai-document-choices{display:flex;flex-direction:column;gap:0;border:1px solid #dce4d3;border-radius:8px;margin:23px 0;overflow:hidden}
+.ai-document-choices>label{display:flex;gap:13px;align-items:flex-start;padding:16px 18px;border-bottom:1px solid #e5eadf;cursor:pointer}
+.ai-document-choices>label:last-child{border-bottom:0}
+.ai-document-choices input,.ai-consent input{width:18px;height:18px;accent-color:#4e6a43;flex-shrink:0;margin:4px 0 0}
+.ai-document-choices strong{display:block;overflow-wrap:anywhere;font-size:15px;font-weight:550;line-height:1.7}
+.ai-document-choices small{display:block;font-size:13px;color:#7e8c73;line-height:1.7;margin-top:4px}
+.ai-document-choices>p{padding:20px;font-size:16px;line-height:1.8}
+.ai-review-form .field label{font-size:15px}
+.ai-review-form .field input{font-size:16px}
+.ai-review-form .field small{font-size:13px;color:#829075}
+.ai-consent{display:flex;gap:13px;align-items:flex-start;margin:25px 0;font-size:15px;line-height:1.9;color:#5c7150}
+.ai-privacy,.ai-limitations{border-top:1px solid #e0e6d7;margin:20px 0;padding-top:16px}
+.ai-privacy>summary,.ai-limitations>summary{font-size:14px;color:#6d805e;min-height:35px;line-height:1.7}
+.ai-privacy>p{margin:12px 0;font-size:14px}
+.ai-review-form form>.button-row{margin-top:20px}
+.ai-review-form .button-row .btn{font-size:15px;min-height:46px}
+.ai-errors{font-size:15px;line-height:1.8;color:#9c573d;white-space:pre-wrap}
+.ai-progress{font-size:15px;line-height:1.8;color:#527344;margin-top:12px}
+.ai-result{margin-top:27px;scroll-margin-top:22px}
+.ai-result>.eyebrow{font-size:12px;letter-spacing:1px}
+.ai-result>.ai-small{margin-top:16px}
+.ai-result h3{font-size:18px;font-weight:550;line-height:1.6;margin:25px 0 14px;color:#4d6640}
+.ai-result-row{width:100%;display:flex;gap:20px;align-items:center;justify-content:space-between;border:1px solid #dce4d2;border-radius:8px;margin:11px 0;padding:18px;text-align:left}
+.ai-result-row:hover{background:#f3f6eb}
+.ai-result-row small{display:block;font-size:12px;line-height:1.8;color:#80906e;margin-bottom:7px}
+.ai-result-row strong{display:block;font-size:16px;font-weight:550;line-height:1.65;color:#49613d}
+.ai-result-row>span:last-child{font-size:13px;color:#698553}
+.ai-result ul{padding-left:21px;color:#6e7e60;font-size:16px;line-height:1.9}
+.ai-result li{margin:8px 0}
+.ai-result>.button-row{margin-top:25px}
+.ai-review-form [hidden]{display:none!important}
+@media(max-width:760px){
+ .ai-home-panel{flex-direction:column;align-items:center;gap:21px;padding:24px 20px}
+ .ai-home-panel h2{font-size:25px}
+ .ai-home-panel>.btn{width:100%;max-width:280px;min-height:46px}
+ .ai-access-card,.ai-review-form,.ai-result{padding:24px 18px}
+ .ai-access-card h2,.ai-review-form h2,.ai-result h2{font-size:26px}
+ .ai-access-card>.btn{width:100%;white-space:normal}
+ .ai-document-choices>label{flex-direction:column;align-items:center;gap:9px;padding:20px 15px}
+ .ai-document-choices strong{font-size:15px}
+ .ai-consent{flex-direction:column;align-items:center;gap:10px;font-size:15px}
+ .ai-review-form form>.button-row,.ai-result>.button-row{justify-content:center;flex-direction:column;align-items:stretch}
+ .ai-review-form .button-row .btn,.ai-result .button-row .btn{width:100%;min-height:47px}
+ .ai-result-row{flex-direction:column;gap:13px;padding:21px 16px;align-items:center}
+ .ai-result-row strong{font-size:16px}
+ .ai-result ul{list-style-position:inside;padding:0}
+ .ai-privacy>summary,.ai-limitations>summary{list-style-position:inside}
+}

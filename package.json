@@ -1,19 +1,23 @@
 {
   "name": "redeem",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "description": "REDEEM \u2014 Agentic Legal Intelligence: Truth, Freedom, Restitution. Product demonstration.",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node tests/progress.test.mjs && node tests/engine.test.mjs && node tests/screening.test.mjs && node tests/compensation.test.mjs && node tests/ui.test.mjs && node tests/recheck.test.mjs",
-    "check": "node --check dist/app.js && node --check dist/engine.js && node --check dist/strategy.js && node --check dist/compensation.js && node --check dist/compensation-view.js && node --check dist/compensation-rules.js && node --check dist/simple-view.js && node --check dist/review-progress.js && node --check dist/screening-rules.js && node --check dist/screening-view.js && node --check dist/legal-sources.js && node --check dist/review-scope.js"
+    "test": "node tests/progress.test.mjs && node tests/engine.test.mjs && node tests/screening.test.mjs && node tests/compensation.test.mjs && node tests/ui.test.mjs && node tests/recheck.test.mjs && node tests/ai.test.mjs && node tests/ai-ui.test.mjs",
+    "check": "node --check dist/app.js && node --check dist/engine.js && node --check dist/strategy.js && node --check dist/compensation.js && node --check dist/compensation-view.js && node --check dist/compensation-rules.js && node --check dist/simple-view.js && node --check dist/review-progress.js && node --check dist/screening-rules.js && node --check dist/screening-view.js && node --check dist/legal-sources.js && node --check dist/review-scope.js && node --check dist/ai-review.js && node --check server/analysis-contract.js && node --check server/ai-review.js && node --check server/legal-retrieval.js && node --check api/review.js && node --check worker/private-site.js"
   },
   "dependencies": {
+    "ai": "7.1.1",
     "mammoth": "1.11.0",
     "pdfjs-dist": "5.4.394"
   },
   "devDependencies": {
     "jsdom": "^26.1.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
