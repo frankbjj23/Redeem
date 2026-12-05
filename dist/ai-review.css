@@ -25,6 +25,7 @@
 .ai-review-form form>.button-row{margin-top:20px}
 .ai-review-form .button-row .btn{font-size:15px;min-height:46px}
 .ai-errors{font-size:15px;line-height:1.8;color:#9c573d;white-space:pre-wrap}
+.ai-service-state{font-size:14px;line-height:1.9;color:#7e704e;background:#f6f0df;border:1px solid #e5dabd;border-radius:7px;padding:13px 15px;margin:17px 0}
 .ai-progress{font-size:15px;line-height:1.8;color:#527344;margin-top:12px}
 .ai-result{margin-top:27px;scroll-margin-top:22px}
 .ai-result>.eyebrow{font-size:12px;letter-spacing:1px}

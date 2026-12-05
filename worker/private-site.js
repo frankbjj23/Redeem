@@ -9,6 +9,7 @@ export async function privateSiteFetch(request,env,fetcher=fetch){
     if(request.headers.get('origin')&&request.headers.get('origin')!==url.origin)return json({error:'Use AI review from this workspace.'},403);
     const method=url.pathname.endsWith('status')?'GET':'POST';
     if(request.method!==method)return json({error:'Method not allowed.'},405);
+    if(env.AI_CONNECTION_PENDING==='true')return json(method==='GET'?{available:false,setupRequired:true,message:'AI review is prepared. The owner needs to approve the private service connection before it can run.'}:{error:'AI review needs owner approval of the private service connection.'},method==='GET'?200:503);
     if(!env.AI_BACKEND_URL||!env.REDEEM_BACKEND_TOKEN)return json({error:'The owner needs to finish AI service setup.'},503);
     let body;
     if(method==='POST'){
@@ -27,7 +28,7 @@ export async function privateSiteFetch(request,env,fetcher=fetch){
   }
   if(!['GET','HEAD'].includes(request.method))return json({error:'Not found.'},404);
   const path=url.pathname==='/'?'index.html':url.pathname.slice(1);
-  if(path.includes('..')||!(/^[\w/.-]+\.(?:html|js|css|jpg|jpeg|png|svg|ttf|woff2?)$/.test(path)||/^vendor\/[A-Z-]+$/.test(path)))return json({error:'Not found.'},404);
+  if(path.includes('..')||!(/^[\w/.-]+\.(?:html|m?js|css|jpg|jpeg|png|svg|ttf|woff2?)$/.test(path)||/^vendor\/[A-Z-]+$/.test(path)))return json({error:'Not found.'},404);
   try{
     // Public assets only: never forward browser identity, cookies, authorization, or queries.
     const response=await fetcher(PUBLIC_ASSETS+path,{method:request.method,redirect:'error',headers:{Accept:'*/*'}});

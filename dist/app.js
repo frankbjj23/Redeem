@@ -44,7 +44,7 @@ let state;
 try{const saved=sessionStorage.getItem('redeem-v1')||sessionStorage.getItem('casebridge-v1');state=JSON.parse(saved)||initial();if(!state.caseInfo||!Array.isArray(state.documents)||!Array.isArray(state.flags))state=initial();if(sessionStorage.getItem('casebridge-v1')){sessionStorage.setItem('redeem-v1',JSON.stringify(state));sessionStorage.removeItem('casebridge-v1');}}catch{state=initial();}
 let page='overview',filter='All',docFilter='',selectedDocument=null,selectedPage=1,uploading=false,modalOrigin=null;
 let lastCompensationResult=null,exclusionIndex=0;
-let aiJob=null;
+let aiJob=null,aiAvailability=null,aiStatusLoading=false;
 const PAGES={ai:'AI review',home:'My case',overview:'My case',documents:'Documents',findings:'Potential issues',freedom:'Relief preparation',restitution:'Recovery planning',compensation:'Compensation estimator',sources:'Research & sources',timeline:'Case timeline',packet:'Review packet',team:'Family & support',how:'How it works',settings:'Workspace settings'};
 if(Object.hasOwn(PAGES,window.location.hash.slice(1)))page=window.location.hash.slice(1);
 function persist(){try{sessionStorage.setItem('redeem-v1',JSON.stringify(state));}catch{toast('Session storage is full. Export your packet before closing this tab.');}}
@@ -56,6 +56,7 @@ function shortName(doc){return (doc?.name||'Document').replace(/\.(pdf|docx|txt)
 function btn(text,action,style='',extra=''){return `<button class="btn ${style}" data-action="${action}" ${extra}>${text}</button>`;}
 function render(){
   $('#app').innerHTML=simpleShell({page,content:renderPage(),icon});
+  if(page==='ai'&&inAIWorkspace())checkAIAvailability();
   if(page==='ai'&&aiJob&&$('#ai-run')){$('#ai-run').disabled=true;$('#ai-cancel').hidden=false;$('#ai-progress').textContent='AI review is running. You can keep this page open or cancel.';}
 }
 function heading(eyebrow,title,subtitle,buttons=''){return `<div class="page-heading"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p class="subtitle">${subtitle}</p></div>${buttons?`<div class="button-row">${buttons}</div>`:''}</div>`;}
@@ -225,6 +226,18 @@ document.addEventListener('click',e=>{
     case 'confirm-clear':sessionStorage.removeItem('redeem-v1');state={caseInfo:{name:'Your case workspace',owner:'Your demo profile',sample:false,stage:'Not set'},documents:[],flags:[],members:[],events:[]};persist();closeModal();navigate('overview');toast('Previous case data cleared from this tab.');break;
   }
 });
+function applyAIAvailability(){
+  if(!$('#ai-run'))return;
+  $('#ai-run').disabled=!!aiJob||aiAvailability?.available!==true||!document.querySelector('[name="aiDocument"]');
+  if($('#ai-service-state'))$('#ai-service-state').textContent=aiAvailability?.available?'Private AI service connected. The review starts only after your consent.':aiAvailability?.message||'Checking the private AI service connection…';
+}
+async function checkAIAvailability(){
+  if(aiAvailability||aiStatusLoading){applyAIAvailability();return;}aiStatusLoading=true;
+  try{const response=await fetch('/api/ai-status',{headers:{Accept:'application/json'}}),body=await response.json();aiAvailability=response.ok?body:{available:false,message:body.error||'The AI connection is not active yet.'};}
+  catch{aiAvailability={available:false,message:'The AI connection is not active yet. The owner needs to finish setup.'};}
+  finally{aiStatusLoading=false;applyAIAvailability();}
+}
+
 async function startAIReview(form){
   if(aiJob)return;if(!inAIWorkspace()){toast('Open the private AI workspace to run this review.');return;}
   const fd=new FormData(form),scope=reviewScope(state),ids=fd.getAll('aiDocument');
@@ -232,6 +245,7 @@ async function startAIReview(form){
   const errors=$('#ai-errors'),progress=$('#ai-progress');errors.textContent='';
   if(!fd.has('aiConsent')){errors.textContent='Confirm consent before sending the selected text for AI review.';return;}
   if(!documents.length){errors.textContent='Select at least one readable document.';return;}
+  if(aiAvailability?.available!==true){errors.textContent=aiAvailability?.message||'The AI connection is not active yet.';return;}
   if(documents.reduce((n,d)=>n+d.pages.reduce((sum,p)=>sum+p.text.length,0),0)>AI_MAX_CHARACTERS){errors.textContent='Select up to 120,000 extracted characters per review. Split a larger file or select fewer documents.';return;}
   const jurisdiction=String(fd.get('jurisdiction')||'').trim(),stage=String(fd.get('stage')||'').trim();
   state.caseInfo={...scope.caseInfo,jurisdiction,stage};persist();
@@ -248,7 +262,7 @@ async function startAIReview(form){
     state.flags=[...state.flags.filter(f=>f.origin!=='ai'),...flags];state.aiReview={result,availableDocumentIds};persist();render();toast('AI review completed. Every displayed item has verified source quotes.');
     $('#ai-result')?.scrollIntoView?.({block:'start',behavior:'smooth'});
   }catch(error){const message=error.name==='AbortError'?'AI review cancelled. Your documents and earlier notes are unchanged.':error.message||'AI review could not finish.';if($('#ai-errors'))$('#ai-errors').textContent=message;else toast(message);}
-  finally{aiJob=null;if($('#ai-run'))$('#ai-run').disabled=false;if($('#ai-cancel'))$('#ai-cancel').hidden=true;}
+  finally{aiJob=null;applyAIAvailability();if($('#ai-cancel'))$('#ai-cancel').hidden=true;}
 }
 
 document.addEventListener('submit',e=>{

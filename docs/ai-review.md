@@ -1,5 +1,9 @@
 # AI legal-record review
 
+## Activation status
+
+The AI implementation and protected Vercel backend have been deployed. The private workspace currently displays an explicit setup-pending state and disables review requests. Creating the server-only Vercel deployment-protection access credential requires the owner's approval. No live model request has been verified yet; the account may also require AI Gateway activation or credit verification. The offline model tests use a mock, and are not evidence that live AI review is active.
+
 ## Architecture
 
 The public GitHub Pages demo remains static. Its AI action links to the existing owner-private REDEEM Site. Users add documents in that workspace and expressly consent before selected document names, extracted text, jurisdiction, and case stage are sent for AI review. Browser sessions on the public and private origins are separate.
@@ -45,6 +49,8 @@ Set these private Site variables through Sites:
 
 - `AI_BACKEND_URL`: the verified production Vercel origin.
 - `REDEEM_BACKEND_TOKEN`: the same secret, marked secret.
+- `AI_DEPLOYMENT_BYPASS`: the project-scoped deployment-protection service credential, marked secret, only after owner approval. Keep Vercel's deployment protection enabled.
+- `AI_CONNECTION_PENDING`: `true` until the service connection has been authorized and configured. While set, the worker returns a setup status without calling the protected backend.
 
 Run `node scripts/build-private-site.mjs` only in the retained private Site checkout. It preserves the Site ID and audience, removes static mode, and prepares the worker entrypoint. Publish that checkout through Sites. The regular GitHub build does not generate or publish the private worker entrypoint.
 

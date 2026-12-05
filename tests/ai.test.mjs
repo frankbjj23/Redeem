@@ -63,8 +63,12 @@ test('backend authentication fails closed before any model call and errors hide 
 test('private Site gates AI, rejects cross-origin requests, and never forwards identity to public assets',async()=>{
   const env={AI_BACKEND_URL:'https://unit-backend.vercel.app',REDEEM_BACKEND_TOKEN:'unit-only-token'};
   const denied=await privateSiteFetch(new Request('https://unit.chatgpt.site/api/ai-status'),env,()=>{throw new Error('must not call');});assert.equal(denied.status,401);
+  const pending=await privateSiteFetch(new Request('https://unit.chatgpt.site/api/ai-status',{headers:{'oai-authenticated-user-id':'test-user'}}),{...env,AI_CONNECTION_PENDING:'true'},()=>{throw new Error('must not call protected backend');});assert.equal((await pending.json()).available,false);
   const csrf=await privateSiteFetch(new Request('https://unit.chatgpt.site/api/ai-review',{method:'POST',headers:{'oai-authenticated-user-id':'test-user',Origin:'https://elsewhere.test'}}),env);assert.equal(csrf.status,403);
   await privateSiteFetch(new Request('https://unit.chatgpt.site/app.js?private=value',{headers:{Cookie:'private-cookie',Authorization:'private-auth','oai-authenticated-user-id':'private-user'}}),env,async(url,init)=>{assert.equal(url,'https://frankbjj23.github.io/Redeem/app.js');assert.deepEqual(Object.keys(init.headers),['Accept']);return new Response('export {}',{headers:{'Content-Type':'text/javascript'}});});
+  for(const file of ['pdf.mjs','pdf.worker.mjs']){
+    const asset=await privateSiteFetch(new Request('https://unit.chatgpt.site/vendor/'+file),env,async(url)=>{assert.equal(url,'https://frankbjj23.github.io/Redeem/vendor/'+file);return new Response('export {}',{headers:{'Content-Type':'text/javascript'}});});assert.equal(asset.status,200);
+  }
   const ok=await privateSiteFetch(new Request('https://unit.chatgpt.site/api/ai-status',{headers:{'oai-authenticated-user-id':'test-user'}}),env,async(url,init)=>{assert.equal(url,'https://unit-backend.vercel.app/api/review');assert.equal(init.headers.Authorization,'Bearer unit-only-token');return Response.json({available:true});});assert.equal((await ok.json()).available,true);
 });
 test('client accepts complete NDJSON only, and AI item IDs are stable across ordering',async()=>{
