@@ -29,11 +29,12 @@ Open `http://localhost:3000` on the same computer. Any static host can serve `di
 1. Open REDEEM directly to Marcus Bennett’s **fictional** case. The large tracker shows flagged-issue review completion. Open a potential issue and read its cited sources.
 2. Save a note or change an issue’s review status. Marked verified and dismissed issues increase the completion percentage. This is not a probability of relief.
 3. Choose **Start your own case** or open **Case details → Create a demo workspace**. Enter a name and conviction jurisdiction; extra case details are optional.
-4. Download the fictional practice TXT file from **Documents → Document options**, then upload it. It triggers disclosure and witness-evidence text cues.
+4. Download the fictional practice TXT file from **Documents → Document options**, then upload it. It triggers disclosure and witness-evidence text cues. Choose **View my results** to inspect that upload’s result, readable sections, and public-law starting points.
 5. Upload a text-based PDF, DOCX, or TXT file. Inspect the extracted text and its references.
 6. Expand an issue’s optional legal research notes if needed. **Tools → Notes for a lawyer** holds preparation notes; recovery notes and other supporting tools are under **Tools → Case options**.
 7. Download the review packet as TXT or JSON. Reset the session in **Tools → Case options**.
-8. Open **Tools → Compensation calculator** to choose the conviction jurisdiction, custody dates, and any excluded periods. Review a conditional base calculation, export its daily CSV, or save the source-linked scenario in the review packet.
+8. Open **Tools → Public-law research** or use the guide inside any review item. Source links and citation lookups are included in the text packet.
+9. Open **Tools → Compensation calculator** to choose the conviction jurisdiction, custody dates, and any excluded periods. Review a conditional base calculation, export its daily CSV, or save the source-linked scenario in the review packet.
 
 ## Implemented
 
@@ -42,13 +43,15 @@ Open `http://localhost:3000` on the same computer. Any static host can serve `di
 - Short issue list and source-first review dialog. Optional research and context are collapsed. See [the design rationale and references](docs/simple-interface.md).
 - Document search, case chronology, records checklist, preparation notes, and recovery notes remain available as supporting tools.
 - Counsel-entered authority citations and applicability notes; no authority is automatically validated.
-- Reference-source directory, with all integrations explicitly marked as unconnected.
+- Public-law topic guide with Cornell LII opinions and statutes, official U.S. Reports links, and CourtListener searches. Sources are curated research starting points; no live retrieval, citator check, or legal-analysis API is connected. See [the source model and upload changes](docs/public-law-review.md).
 - Conditional compensation estimator with federal/state selection, jurisdiction-specific source profiles, date validation, exclusions, modeled caps, daily CSV export, and saved scenarios. Formula coverage and limitations are documented in [the estimator guide](docs/compensation-estimator.md).
 - Centered mobile text across the introduction, workspace, forms, findings, and calculator; desktop alignment is preserved.
 - Browser-only family profile and supporter demonstrations. No real accounts or invitations.
 - Local PDF text extraction using PDF.js; DOCX text extraction using Mammoth; TXT reading.
 - PDF page references and honest numbered text-section references for DOCX/TXT.
-- Transparent phrase-based screening for selected disclosure, procedure, representation, and witness-evidence cues.
+- Ten transparent topic checks, with whitespace/line-wrap normalization and exact source attribution. Text cues and legal issues discussed in an opinion are labeled separately.
+- Per-document results for readable text, no matches, partial extraction, and unreadable input. Uploaded results stay separate from fictional sample records.
+- Automatic rechecking of saved extracted text after a screening update, with notes preserved and changed matches reset for review.
 - Evidence quotes, questions for counsel, missing records, reviewer status, and notes.
 - Text and structured JSON review packets.
 - Session persistence and explicit data clearing.
@@ -70,7 +73,11 @@ There is no backend document upload, AI transmission, analytics, authentication,
 ## Source map
 
 - `dist/app.js`: interface, profile flow, file reading, notes, exports, session state.
-- `dist/engine.js`: phrase rules, file validation, escaping, report formatting.
+- `dist/engine.js` and `dist/screening-rules.js`: topic rules, normalization, verbatim attribution, file validation, and report formatting.
+- `dist/screening-view.js` and `dist/screening.css`: per-document results and public-law packet references.
+- `dist/legal-sources.js`: curated primary authorities, legal citation lookups, and topic searches.
+- `dist/review-scope.js`: isolation of uploaded records from the sample.
+- `tests/screening.test.mjs` and `tests/recheck.test.mjs`: coverage, research mappings, result states, sample separation, and saved-upload migration.
 - `dist/sample.js`: fictional records, exact citations, curated sample findings.
 - `dist/styles.css`: responsive UI and print styles.
 - `dist/redeem.css`: REDEEM visual identity.
