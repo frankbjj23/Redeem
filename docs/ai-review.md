@@ -34,7 +34,7 @@ REDEEM does not persist the submitted document text or AI output in its applicat
 
 ## Deployment
 
-Keep GitHub source on `main` and public static output on `gh-pages`. Vercel builds the source repository using `vercel.json`; the output directory is `dist`, and the protected model function is outside the public directory.
+Keep GitHub source on `main` and public static output on `gh-pages`. Vercel builds the backend using `vercel.json` and `scripts/build-backend.mjs`; the output directory is `backend-public`, and the protected model function is outside it. The GitHub integration was unavailable for this repository, so the initial backend deployment uses the connected Vercel API with a checked source-file snapshot. Future source pushes do not automatically redeploy that backend until Git integration is configured.
 
 Set these Vercel production/preview variables through the hosting provider:
 

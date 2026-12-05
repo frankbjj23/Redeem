@@ -19,7 +19,7 @@ export async function privateSiteFetch(request,env,fetcher=fetch){
     try{
       const target=new URL('/api/review',env.AI_BACKEND_URL);
       if(target.protocol!=='https:'||!target.hostname.endsWith('.vercel.app'))return json({error:'AI service configuration is invalid.'},503);
-      const upstream=await fetcher(target.href,{method,headers:{Authorization:'Bearer '+env.REDEEM_BACKEND_TOKEN,...(method==='POST'?{'Content-Type':'application/json'}:{})},body,redirect:'manual',signal:request.signal});
+      const upstream=await fetcher(target.href,{method,headers:{Authorization:'Bearer '+env.REDEEM_BACKEND_TOKEN,...(env.AI_DEPLOYMENT_BYPASS?{'x-vercel-protection-bypass':env.AI_DEPLOYMENT_BYPASS}:{}),...(method==='POST'?{'Content-Type':'application/json'}:{})},body,redirect:'manual',signal:request.signal});
       const contentType=upstream.headers.get('content-type')||'';
       if(!contentType.includes('json'))return json({error:'The AI service is not ready. The owner needs to check its deployment.'},503);
       return new Response(upstream.body,{status:upstream.status,headers:{'Content-Type':contentType,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});

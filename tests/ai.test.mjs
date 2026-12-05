@@ -38,7 +38,7 @@ test('no-issue output is valid and predictive extra fields are rejected',()=>{
 });
 test('retrieval stays on curated URLs and has explicit failure states',async()=>{
   const urls=[];
-  const sources=await retrieveLegalSources(request(),{fetcher:async url=>{urls.push(url);return new Response('<main>Brady v. Maryland. '+('Favorable evidence and materiality. '.repeat(20))+'</main>',{status:200});}});
+  const sources=await retrieveLegalSources(request(),{fetcher:async url=>{urls.push(url);return new Response('<main>Brady v. Maryland, 373 U.S. 83. Giglio v. United States, 405 U.S. 150. '+('Favorable evidence and materiality. '.repeat(20))+'</main>',{status:200});}});
   assert.ok(sources.some(s=>s.id==='brady'&&s.status==='retrieved'));
   assert.ok(urls.every(url=>url.startsWith('https://www.law.cornell.edu/')));
   assert.ok(urls.every(url=>!url.includes('fictional-record')));

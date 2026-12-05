@@ -19,6 +19,9 @@ export async function retrieveLegalSources(request,{fetcher=fetch,now=Date.now()
       if(!response.ok||response.url&&!['www.law.cornell.edu','law.cornell.edu'].includes(new URL(response.url).hostname))throw new Error('Source unavailable');
       const html=await response.text();if(html.length>1500000)throw new Error('Source too large');
       const text=plainText(html);if(text.length<150)throw new Error('No source text');
+      const citation=source.citation.match(/^(\d+) U\.S\. (\d+)/);
+      if(citation&&!new RegExp(citation[1]+'\\s+U\\.?\\s*S\\.?\\s*'+citation[2]+'\\b').test(text))throw new Error('The expected case citation was not present.');
+      if(!citation&&!text.toLowerCase().includes(source.title.toLowerCase()))throw new Error('The expected source title was not present.');
       const value={id,title:source.title,citation:source.citation,url:source.url,status:'retrieved',retrievedAt:new Date(now).toISOString(),text:text.slice(0,16000),excerptLimited:text.length>16000};
       if(fetcher===fetch)cache.set(id,{timestamp:now,value});return value;
     }catch{return {id,title:source.title,citation:source.citation,url:source.url,status:'unavailable',retrievedAt:null,text:'',excerptLimited:false};}
