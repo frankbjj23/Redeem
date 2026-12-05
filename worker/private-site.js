@@ -31,9 +31,10 @@ export async function privateSiteFetch(request,env,fetcher=fetch){
   if(path.includes('..')||!(/^[\w/.-]+\.(?:html|m?js|css|jpg|jpeg|png|svg|ttf|woff2?)$/.test(path)||/^vendor\/[A-Z-]+$/.test(path)))return json({error:'Not found.'},404);
   try{
     // Public assets only: never forward browser identity, cookies, authorization, or queries.
-    const response=await fetcher(PUBLIC_ASSETS+path,{method:request.method,redirect:'error',headers:{Accept:'*/*'}});
+    const response=await fetcher(PUBLIC_ASSETS+path,{method:request.method,redirect:'manual',headers:{Accept:'*/*'}});
+    if(response.status>=300&&response.status<400)return json({error:'The REDEEM interface could not load. Try again shortly.'},503);
     return new Response(response.body,{status:response.status,headers:{'Content-Type':response.headers.get('content-type')||'application/octet-stream','Cache-Control':'private, max-age=120','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
-  }catch{return json({error:'The REDEEM interface could not load. Try again shortly.'},503);}
+  }catch(error){console.error('REDEEM public asset fetch failed:',error.name,error.message);return json({error:'The REDEEM interface could not load. Try again shortly.'},503);}
 }
 // Cloudflare supplies an ExecutionContext as the third argument; it is not a fetch function.
 export default {fetch(request,env){return privateSiteFetch(request,env);}};
