@@ -1,6 +1,7 @@
 import {safeText as esc} from './engine.js';
 import {reviewProgress} from './review-progress.js';
 import {screeningSummaryView} from './screening-view.js';
+import {aiOverviewPanel} from './ai-review.js';
 
 export function simpleShell({page, content, icon}) {
   const current = page === 'home' || page === 'overview';
@@ -11,7 +12,7 @@ export function simpleShell({page, content, icon}) {
       <nav class="simple-nav" aria-label="Main navigation">
         ${nav('overview', 'My case', current)}${nav('documents', 'Documents', page === 'documents')}
         <details class="tools-menu"><summary>Tools ${icon('down')}</summary><div class="tools-popover">
-          ${nav('compensation', 'Compensation calculator')}
+          ${nav('ai', 'AI review')}${nav('compensation', 'Compensation calculator')}
           ${nav('packet', 'Review packet')}
           <button data-action="checklist">Records checklist</button>
           ${nav('freedom', 'Notes for a lawyer')}
@@ -30,7 +31,7 @@ export function simpleShell({page, content, icon}) {
 function issueRow(f, icon, documents) {
   const label = f.status === 'Verified by reviewer' ? 'Marked verified' : f.status === 'Dismissed' ? 'Dismissed' : f.status === 'Needs more records' ? 'Needs records' : 'Review issue';
   return `<button class="finding simple-issue " data-action="finding" data-id="${esc(f.id)}">
-    <span class="simple-issue-text"><span class="issue-category">${esc(f.category)}${!f.sample?' · '+(f.kind==='issue-mentioned'?'Issue discussed':'Text cue'):''}</span><span class="finding-title">${esc(f.title)}</span>${!f.sample&&documents.length>1?`<span class="issue-document-name">${esc(documents.find(d=>d.id===f.citations[0]?.docId)?.name||'Uploaded document')}</span>`:''}</span>
+    <span class="simple-issue-text"><span class="issue-category">${esc(f.category)}${f.origin==='ai'?' · AI review':!f.sample?' · '+(f.kind==='issue-mentioned'?'Issue discussed':'Text cue'):''}</span><span class="finding-title">${esc(f.title)}</span>${!f.sample&&documents.length>1?`<span class="issue-document-name">${esc(documents.find(d=>d.id===f.citations[0]?.docId)?.name||'Uploaded document')}</span>`:''}</span>
     <span class="issue-state">${label}</span>${icon('chevron')}
   </button>`;
 }
@@ -38,7 +39,7 @@ function issueRow(f, icon, documents) {
 export function simpleOverview({state, icon, btn}) {
   const p = reviewProgress(state.flags);
   const recentIds=state.uploadSummary?.documentIds||[];
-  const displayedFlags=[...state.flags].sort((a,b)=>Number(recentIds.includes(b.citations[0]?.docId))-Number(recentIds.includes(a.citations[0]?.docId)));
+  const displayedFlags=[...state.flags].sort((a,b)=>Number(b.origin==='ai')-Number(a.origin==='ai')||Number(recentIds.includes(b.citations[0]?.docId))-Number(recentIds.includes(a.citations[0]?.docId)));
   const hasDocs = state.documents.length > 0;
   const next = !hasDocs ? 'Add your first document to begin.' : !p.total ? 'Have a lawyer review the record, even if no phrases were flagged.' : p.remaining ? 'Open an issue below and check its sources.' : 'Download your packet to discuss with a lawyer.';
   const title = !hasDocs ? 'Start with the record.' : p.total && !p.remaining ? 'Your flagged issues are reviewed.' : 'One step closer to a clearer record.';
@@ -55,7 +56,7 @@ export function simpleOverview({state, icon, btn}) {
       </div>
       <div class="progress-context"><p id="progress-meaning"><strong>Review completion, not the odds of overturning a conviction.</strong> REDEEM cannot predict a legal outcome.</p><details class="progress-explainer"><summary>How the percentage works ${icon('down')}</summary><p>Issues marked “Verified by reviewer” or “Dismissed” count as reviewed. “Needs more records” stays open. Reviewed issues ÷ all flagged issues × 100. New issues can lower the percentage. At 100%, only the flagged issue list is reviewed; the complete case still needs a lawyer. A flag is a question, not proof of an error.</p></details></div>
     </section>
-    <div class="simple-next"><p><strong>Your next step:</strong> ${next}</p></div>
+    ${aiOverviewPanel(state,btn)}<div class="simple-next"><p><strong>Your next step:</strong> ${next}</p></div>
     <section class="simple-issues-section" aria-labelledby="issues-title"><div class="simple-section-heading"><div><h2 id="issues-title">${state.caseInfo.sample?'Potential issues':'Issues to check'} <span>${p.total}</span></h2><p>Open an item to see the source, public-law links, and review notes.</p></div></div>
       <div class="simple-issue-list">${p.total ? displayedFlags.slice(0, 5).map(f => issueRow(f, icon, state.documents)).join('') : `<div class="simple-empty">${icon('file')}<h3>${hasDocs ? 'No phrases flagged yet.' : 'Your review starts here.'}</h3><p>${hasDocs ? 'This demo checks a limited set of text phrases. No flags does not mean the case is free of errors.' : 'Add a readable PDF, Word document, or text file. Potential issues will appear here.'}</p></div>`}</div>
       ${p.total > 5 ? btn(`See all ${p.total} issues`, 'navigate', '', 'data-page="findings"') : ''}
