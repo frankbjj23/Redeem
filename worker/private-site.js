@@ -9,7 +9,7 @@ export async function privateSiteFetch(request,env,fetcher=fetch){
     if(request.headers.get('origin')&&request.headers.get('origin')!==url.origin)return json({error:'Use AI review from this workspace.'},403);
     const method=url.pathname.endsWith('status')?'GET':'POST';
     if(request.method!==method)return json({error:'Method not allowed.'},405);
-    if(env.AI_CONNECTION_PENDING==='true')return json(method==='GET'?{available:false,setupRequired:true,message:'AI review is prepared. The owner needs to approve the private service connection before it can run.'}:{error:'AI review needs owner approval of the private service connection.'},method==='GET'?200:503);
+    if(env.AI_CONNECTION_PENDING==='true')return json(method==='GET'?{available:false,setupRequired:true,message:'AI review is prepared. Vercel account setup is needed to complete the private service connection.'}:{error:'AI review needs Vercel account setup to complete the private service connection.'},method==='GET'?200:503);
     if(!env.AI_BACKEND_URL||!env.REDEEM_BACKEND_TOKEN)return json({error:'The owner needs to finish AI service setup.'},503);
     let body;
     if(method==='POST'){

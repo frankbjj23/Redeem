@@ -2,7 +2,7 @@
 
 ## Activation status
 
-The AI implementation and protected Vercel backend have been deployed. The private workspace currently displays an explicit setup-pending state and disables review requests. Creating the server-only Vercel deployment-protection access credential requires the owner's approval. No live model request has been verified yet; the account may also require AI Gateway activation or credit verification. The offline model tests use a mock, and are not evidence that live AI review is active.
+The AI implementation and protected Vercel backend have been deployed. The owner approved the server-only service credential, but Vercel's connected integration returned HTTP 403 when creating it. No credential was created. The private workspace displays an account-setup state and disables review requests until the connection is configured. No live model request has been verified yet; the account may also require AI Gateway activation or credit verification. The offline model tests use a mock, and are not evidence that live AI review is active.
 
 ## Architecture
 

@@ -38,7 +38,7 @@ Open `http://localhost:3000` on the same computer. Any static host can serve `di
 
 ## Implemented
 
-- Private AI legal-record review implementation with explicit consent, cross-document reasoning, retrieved public-law excerpts, exact quotation checks, missing records, alternative explanations, and review-packet export. The protected backend is deployed; the private service connection awaits owner approval, so live model review is not yet enabled or verified. The public demo links to the owner-private workspace. See [the AI architecture and deployment guide](docs/ai-review.md).
+- Private AI legal-record review implementation with explicit consent, cross-document reasoning, retrieved public-law excerpts, exact quotation checks, missing records, alternative explanations, and review-packet export. The protected backend is deployed; the owner approved the private service connection, but Vercel account setup is still required because its integration cannot create the credential. Live model review is not yet enabled or verified. The public demo links to the owner-private workspace. See [the AI architecture and deployment guide](docs/ai-review.md).
 
 - Simple default case page with My case, Documents, and Tools navigation. The supplied logo and parchment, forest, and antique-gold identity are retained.
 - Large, accessible flagged-issue review-completion tracker with a visible formula and separate potential/verified counts. It never estimates overturn odds or case strength.
@@ -62,7 +62,7 @@ Open `http://localhost:3000` on the same computer. Any static host can serve `di
 
 ## What the sample does not do
 
-This prototype is an organizational aid, not legal advice. It cannot pinpoint all errors, establish prosecutorial misconduct, predict whether a conviction will be overturned, or calculate filing deadlines. The public text checks remain rule-based. The private AI workspace is prepared to use a configured OpenAI model through Vercel AI Gateway after explicit consent, pending service-connection approval and live verification; its output remains unverified and limited to the selected record. Curated sample findings are fictional; local uploaded-file flags are limited phrase matches. A flag is not proof, and no flag is not clearance. A reviewer’s “verified” status is not a court finding.
+This prototype is an organizational aid, not legal advice. It cannot pinpoint all errors, establish prosecutorial misconduct, predict whether a conviction will be overturned, or calculate filing deadlines. The public text checks remain rule-based. The private AI workspace is prepared to use a configured OpenAI model through Vercel AI Gateway after explicit consent, pending Vercel account setup and live verification; its output remains unverified and limited to the selected record. Curated sample findings are fictional; local uploaded-file flags are limited phrase matches. A flag is not proof, and no flag is not clearance. A reviewer’s “verified” status is not a court finding.
 
 PDF scans need OCR elsewhere before upload. Word and text files have sections, not original page numbers. Text extraction can omit formatting, tables, handwriting, images, and other context. Uploaded files are limited to 20 MB each, 10 per batch, and 30 per workspace. PDFs are limited to 500 pages, individual extracted text to 3 million characters, and uploaded session text to 1.7 million characters to reduce browser storage pressure.
 
